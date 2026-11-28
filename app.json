@@ -1,17 +1,30 @@
 {
   "expo": {
-    "name": "kk_app",
-    "slug": "kk_app",
+    "name": "Korkar - Peshawar Home Pro",
+    "slug": "korkar-app",
     "version": "1.0.0",
     "orientation": "portrait",
+    "primaryColor": "#002018",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#f9f9f7",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.korkar.peshawar",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Korkar requires microphone access so homeowners can record voice notes in Pashto or Urdu describing their repair issues.",
+        "NSLocationWhenInUseUsageDescription": "Korkar requires your location to match you with verified technicians nearby in Peshawar."
+      }
     },
     "android": {
+      "package": "com.korkar.peshawar",
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#002018",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +33,25 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Korkar to record voice notes in Pashto or Urdu describing your repair issues.",
+          "enableBackgroundPlayback": true,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Korkar to find nearby Ustads in Peshawar."
+        }
+      ],
+      "expo-asset"
+    ]
   }
 }
